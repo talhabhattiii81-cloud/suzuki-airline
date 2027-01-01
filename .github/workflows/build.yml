@@ -30,7 +30,7 @@ jobs:
       - name: Generate Gradle Wrapper
         run: gradle wrapper --gradle-version 8.9
       - name: Build APK
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        run: chmod +x gradlew && ./gradlew assembleDebug --stacktrace --info --console=plain
 
       - name: Save APK
         uses: actions/upload-artifact@v4
