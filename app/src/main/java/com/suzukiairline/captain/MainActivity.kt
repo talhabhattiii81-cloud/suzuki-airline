@@ -46,7 +46,7 @@ class MainActivity : Activity() {
             View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
             View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
 
-        showDashboard()
+        showSplash()
         handler.post(updateClock)
     }
 
@@ -71,6 +71,42 @@ class MainActivity : Activity() {
             if (bold) setTypeface(null, Typeface.BOLD)
         }
     }
+private fun showSplash() {
+    val root = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER
+        setBackgroundColor(Color.rgb(5, 7, 11))
+    }
+
+    root.addView(text("✦", 65f, gold, true))
+    root.addView(text("SUZUKI AIRLINE", 32f, gold, true))
+    root.addView(text(
+        "CAPTAIN'S EDITION • ALTO 2021",
+        12f, muted
+    ))
+
+    root.addView(text(
+        "WELCOME ABOARD",
+        18f, white, true
+    ))
+
+    root.addView(text(
+        "CAPTAIN TALHA",
+        30f, gold, true
+    ))
+
+    root.addView(text(
+        "YOUR JOURNEY. YOUR COMMAND.",
+        11f, muted
+    ))
+
+    setContentView(root)
+
+    handler.postDelayed({
+        showDashboard()
+    }, 3500)
+}
+
 
     private fun showDashboard() {
         val root = LinearLayout(this).apply {
