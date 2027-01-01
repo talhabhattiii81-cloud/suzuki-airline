@@ -27,7 +27,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
-
+      - name: Generate Gradle Wrapper
+        run: gradle wrapper --gradle-version 8.9
       - name: Build APK
         run: chmod +x gradlew && ./gradlew assembleDebug
 
