@@ -256,7 +256,7 @@ private fun showSplash() {
         handler.removeCallbacks(updateClock)
         super.onDestroy()
     }
-}
+
 private fun showMusic() {
     val root = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
