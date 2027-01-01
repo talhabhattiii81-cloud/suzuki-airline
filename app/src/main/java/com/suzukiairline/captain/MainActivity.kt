@@ -252,3 +252,38 @@ private fun showSplash() {
         super.onDestroy()
     }
 }
+private fun showMusic() {
+    val root = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER
+        setPadding(25, 20, 25, 20)
+        setBackgroundColor(bg)
+    }
+
+    root.addView(text("SUZUKI AIRLINE", 24f, gold, true))
+    root.addView(text("ENTERTAINMENT", 12f, muted))
+
+    val cover = TextView(this).apply {
+        text = "♫"
+        textSize = 100f
+        gravity = Gravity.CENTER
+        setTextColor(gold)
+        background = panel(Color.rgb(25, 23, 20), 30f)
+    }
+
+    root.addView(cover, LinearLayout.LayoutParams(220, 160).apply {
+        setMargins(0, 25, 0, 20)
+    })
+
+    root.addView(text("NOW PLAYING", 12f, muted, true))
+    root.addView(text("Your Music", 28f, white, true))
+    root.addView(text("Choose music from your device", 13f, gold))
+
+    val back = Button(this).apply {
+        text = "BACK TO COCKPIT"
+        setOnClickListener { showDashboard() }
+    }
+
+    root.addView(back)
+    setContentView(root)
+}
