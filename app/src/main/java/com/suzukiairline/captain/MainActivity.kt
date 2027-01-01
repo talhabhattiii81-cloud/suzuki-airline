@@ -215,11 +215,16 @@ private fun showSplash() {
                 background = panel(Color.rgb(23, 24, 28))
                 setPadding(5, 12, 5, 12)
                 setOnClickListener {
-                    Toast.makeText(
-                        this@MainActivity,
-                        "$name selected",
-                        Toast.LENGTH_SHORT
-                    ).show()
+    if (name == "MUSIC") {
+        showMusic()
+    } else {
+        Toast.makeText(
+            this@MainActivity,
+            "$name selected",
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+}
                 }
             }
 
