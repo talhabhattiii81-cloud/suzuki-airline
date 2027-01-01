@@ -226,7 +226,7 @@ private fun showSplash() {
     }
 }
                 }
-            }
+            
 
             grid.addView(button, GridLayout.LayoutParams().apply {
                 width = 0
