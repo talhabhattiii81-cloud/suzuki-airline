@@ -29,7 +29,9 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Build APK
-        run: run: chmod +x gradlew && ./gradlew assembleDebug
+        run: |
+  chmod +x gradlew
+  ./gradlew assembleDebug
 
       - name: Save APK
         uses: actions/upload-artifact@v4
